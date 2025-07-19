@@ -1,0 +1,35 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+class DefaultTextFormField extends StatelessWidget {
+  String hintText;
+  TextEditingController? Controller;
+  void Function(String)? onChange;
+  String? prefixIconImageName;
+
+  DefaultTextFormField({
+    required this.hintText,
+    this.onChange,
+    this.Controller,
+    this.prefixIconImageName,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: Controller,
+      onChanged: onChange,
+      decoration: InputDecoration(
+        hintText: hintText,
+        prefixIcon: prefixIconImageName == null
+            ? null
+            : SvgPicture.asset(
+                "assets/svg/$prefixIconImageName.svg",
+                height: 24,
+                width: 24,
+                fit: BoxFit.scaleDown,
+              ),
+      ),
+    );
+  }
+}
