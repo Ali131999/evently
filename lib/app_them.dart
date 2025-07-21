@@ -52,6 +52,11 @@ class App_Them {
       ),
     ),
     textTheme: TextTheme(
+      headlineSmall: TextStyle(
+        fontSize: 24,
+        fontWeight: FontWeight.w500,
+        color: white,
+      ),
       titleLarge: TextStyle(
         fontSize: 20,
         fontWeight: FontWeight.w500,
@@ -61,6 +66,11 @@ class App_Them {
         fontSize: 16,
         fontWeight: FontWeight.w500,
         color: black,
+      ),
+      titleSmall: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+        color: white,
       ),
     ),
     textButtonTheme: TextButtonThemeData(

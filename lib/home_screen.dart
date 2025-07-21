@@ -1,9 +1,10 @@
 import 'package:enently/nav_bar_icons.dart';
-import 'package:enently/taps/home/home_tap.dart';
-import 'package:enently/taps/love/love_tap.dart';
-import 'package:enently/taps/map/map_tap.dart';
-import 'package:enently/taps/profile/profile_tap.dart';
 import 'package:flutter/material.dart';
+
+import 'tabs/home/home_tab.dart';
+import 'tabs/love/love_tab.dart';
+import 'tabs/map/map_tab.dart';
+import 'tabs/profile/profile_tab.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -16,7 +17,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int currentIndex =0;
-  List<Widget> taps = [HomeTap(), MapTap(), LoveTap(), ProfileTap()];
+  List<Widget> taps = [HomeTab(), MapTab(), LoveTab(), ProfileTab()];
 
   @override
   Widget build(BuildContext context) {

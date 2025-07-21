@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-class LoveTap extends StatelessWidget {
+class ProfileTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text("Love"),);
+    return Center(child: Text("Profile"),);
   }
 }

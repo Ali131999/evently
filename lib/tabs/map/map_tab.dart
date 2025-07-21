@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class MapTap extends StatelessWidget {
+class MapTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
