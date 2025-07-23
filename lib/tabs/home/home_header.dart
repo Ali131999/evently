@@ -31,7 +31,7 @@ class _HomeHeaderState extends State<HomeHeader> {
             Text("John Safwat", style: textTheme.headlineSmall),
             SizedBox(height: 16),
             DefaultTabController(
-              length: CategoryModel.categories.length,
+              length: CategoryModel.categories.length + 1,
               child: TabBar(
                 isScrollable: true,
                 dividerColor: Colors.transparent,
@@ -45,7 +45,7 @@ class _HomeHeaderState extends State<HomeHeader> {
                 },
                 tabs: [
                   TabItem(
-                    label: "All",
+                    label: " All",
                     icon: Icons.ac_unit_rounded,
                     isSelected: currentIndex == 0,
                     selectedBackgroundColor: App_Them.white,
