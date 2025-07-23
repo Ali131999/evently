@@ -29,11 +29,11 @@ class App_Them {
         color: gray,
       ),
       enabledBorder: OutlineInputBorder(
-        borderSide: BorderSide(color: gray),
+        borderSide: BorderSide(color: primary),
         borderRadius: BorderRadius.circular(16),
       ),
       focusedBorder: OutlineInputBorder(
-        borderSide: BorderSide(color: gray),
+        borderSide: BorderSide(color: primary),
         borderRadius: BorderRadius.circular(16),
       ),
       errorBorder: OutlineInputBorder(
