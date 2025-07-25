@@ -4,7 +4,7 @@ import 'package:enently/auth/register_screen.dart';
 import 'package:enently/home_screen.dart';
 import 'package:flutter/material.dart';
 
-///flutter run --no-enable-impeller
+///   flutter run --no-enable-impeller
 void main() {
   runApp(Evently());
 }
