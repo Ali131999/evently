@@ -1,4 +1,5 @@
 import 'package:enently/nav_bar_icons.dart';
+import 'package:enently/widgets/create_event_screen.dart';
 import 'package:flutter/material.dart';
 
 import 'tabs/home/home_tab.dart';
@@ -16,46 +17,49 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int currentIndex =0;
+  int currentIndex = 0;
   List<Widget> taps = [HomeTab(), MapTab(), LoveTab(), ProfileTab()];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: taps[currentIndex] ,
+      body: taps[currentIndex],
       bottomNavigationBar: BottomNavigationBar(
-        onTap: (Index){
-          if(currentIndex==Index)return;
-          currentIndex=Index;
+        onTap: (Index) {
+          if (currentIndex == Index) return;
+          currentIndex = Index;
           setState(() {});
         },
         currentIndex: currentIndex,
         items: [
-        BottomNavigationBarItem(
+          BottomNavigationBarItem(
             icon: NavBarIcons(imageName: 'assets/svg/home.svg'),
-        activeIcon: NavBarIcons(imageName: 'assets/svg/homeselect.svg'),
-          label: "Home",
-        ),
-        BottomNavigationBarItem(
+            activeIcon: NavBarIcons(imageName: 'assets/svg/homeselect.svg'),
+            label: "Home",
+          ),
+          BottomNavigationBarItem(
             icon: NavBarIcons(imageName: 'assets/svg/location.svg'),
             activeIcon: NavBarIcons(imageName: 'assets/svg/locationselect.svg'),
             label: "Location",
-        ),
-        BottomNavigationBarItem(
+          ),
+          BottomNavigationBarItem(
             icon: NavBarIcons(imageName: 'assets/svg/love.svg'),
             activeIcon: NavBarIcons(imageName: 'assets/svg/loveselect.svg'),
-          label: "Love",
-        ),
-        BottomNavigationBarItem(
+            label: "Love",
+          ),
+          BottomNavigationBarItem(
             icon: NavBarIcons(imageName: 'assets/svg/profile.svg'),
             activeIcon: NavBarIcons(imageName: 'assets/svg/profileselect.svg'),
             label: "Profile",
-        ),
-      ],
-    ),
-      floatingActionButton: FloatingActionButton(onPressed: (){},child: Icon(Icons.add,size: 36,),),
+          ),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () =>
+            Navigator.of(context).pushNamed(CreateEventScreen.routName),
+        child: Icon(Icons.add, size: 36),
+      ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
     );
   }
-
 }

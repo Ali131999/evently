@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1006173090701",
+    "project_id": "evntly-24c3d",
+    "storage_bucket": "evntly-24c3d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1006173090701:android:28a1fca1ca6dc6869c03c4",
+        "android_client_info": {
+          "package_name": "com.example.enently"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBIZ_pFq96SoNr0luVB2FcFOJUdeOw8BRE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

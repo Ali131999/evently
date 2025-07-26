@@ -2,10 +2,14 @@ import 'package:enently/app_them.dart';
 import 'package:enently/auth/login_screen.dart';
 import 'package:enently/auth/register_screen.dart';
 import 'package:enently/home_screen.dart';
+import 'package:enently/widgets/create_event_screen.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
-///flutter run --no-enable-impeller
-void main() {
+///  flutter run --no-enable-impeller
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   runApp(Evently());
 }
 
@@ -21,6 +25,7 @@ class Evently extends StatelessWidget {
         HomeScreen.routeName: (_) => HomeScreen(),
         LoginScreen.routeName: (_) => LoginScreen(),
         RegisterScreen.routeName: (_) => RegisterScreen(),
+        CreateEventScreen.routName: (_) => CreateEventScreen(),
       },
       theme: App_Them.lightThem,
       darkTheme: App_Them.darkThem,

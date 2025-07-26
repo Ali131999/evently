@@ -10,6 +10,16 @@ class App_Them {
   static const Color red = Color(0xffFF5659);
 
   static ThemeData lightThem = ThemeData(
+    appBarTheme: AppBarTheme(
+        backgroundColor: App_Them.white,
+        foregroundColor: App_Them.primary,
+        centerTitle: true,
+        titleTextStyle: TextStyle(
+            color: App_Them.primary,
+            fontWeight: FontWeight.w500,
+            fontSize: 22
+        )
+    ),
     scaffoldBackgroundColor: backgroundLite,
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor: primary,
