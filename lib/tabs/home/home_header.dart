@@ -52,8 +52,9 @@ class _HomeHeaderState extends State<HomeHeader> {
                     selectedForGroundColor: App_Them.primary,
                     unSelectedForGroundColor: App_Them.white,
                   ),
+
+                  ///معنى ال...هي ان كل اللي في الماب فرغه في الليست الحديده
                   ...CategoryModel.categories.map(
-                    ///معنى ال...هي ان كل اللي في الماب فرغه في الليست الحديده
                     (category) => TabItem(
                       label: category.name,
                       icon: category.icon,

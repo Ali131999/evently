@@ -6,12 +6,14 @@ class DefaultTextFormField extends StatelessWidget {
   TextEditingController? Controller;
   void Function(String)? onChange;
   String? prefixIconImageName;
+  String? Function(String?)? validator;
 
   DefaultTextFormField({
     required this.hintText,
     this.onChange,
     this.Controller,
     this.prefixIconImageName,
+    this.validator,
   });
 
   @override
@@ -30,6 +32,7 @@ class DefaultTextFormField extends StatelessWidget {
                 fit: BoxFit.scaleDown,
               ),
       ),
+      validator: validator,
     );
   }
 }
