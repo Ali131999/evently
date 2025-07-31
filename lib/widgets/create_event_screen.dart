@@ -1,10 +1,14 @@
 import 'package:enently/app_them.dart';
 import 'package:enently/models/category_model.dart';
+import 'package:enently/models/event_model.dart';
 import 'package:enently/tabs/home/tab_item.dart';
 import 'package:enently/widgets/default_elected_bottom.dart';
 import 'package:enently/widgets/default_text_form_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl/intl.dart';
+
+import 'firebase_service.dart';
 
 class CreateEventScreen extends StatefulWidget {
   static const String routName = "CreateEventScreen";
@@ -14,8 +18,13 @@ class CreateEventScreen extends StatefulWidget {
 }
 
 class _CreateEventScreenState extends State<CreateEventScreen> {
+  int currentIndex = 0;
+  CategoryModel selectedCategory = CategoryModel.categories.first;
   TextEditingController titleController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
+  DateTime? selectedDate;
+  TimeOfDay? selectedTime;
+  DateFormat dateFormat = DateFormat("d/m/yyyy");
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
@@ -36,13 +45,14 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(16),
               child: Image.asset(
-                "assets/images/book_club_black.png",
+                "assets/images/${selectedCategory.imageName}.png",
                 width: double.infinity,
                 height: height * 0.23,
                 fit: BoxFit.fill,
               ),
             ),
           ),
+          ////التابه اللي بنسيليكت منها نوع الاكتيف
           DefaultTabController(
             length: CategoryModel.categories.length,
             child: TabBar(
@@ -58,13 +68,23 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     TabItem(
                       label: Category.name,
                       icon: Category.icon,
-                      isSelected: false,
+                      isSelected:
+                      currentIndex ==
+                          CategoryModel.categories.indexOf(Category),
                       selectedBackgroundColor: App_Them.white,
                       selectedForGroundColor: App_Them.primary,
                       unSelectedForGroundColor: App_Them.primary,
                     ),
               )
                   .toList(),
+              onTap: (index) {
+                if (currentIndex == index) return;
+                currentIndex = index;
+
+                ///دي عشان اشغل الليست مع الصوره
+                selectedCategory = CategoryModel.categories[index];
+                setState(() {});
+              },
             ),
           ),
           Padding(
@@ -109,14 +129,21 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                       Spacer(),
                       InkWell(
                         onTap: () async {
-                          DateTime?date = await showDatePicker(context: context,
-                              firstDate: DateTime.now(),
-                              lastDate: DateTime.now().add(Duration(days: 365)),
-                              initialEntryMode: DatePickerEntryMode.calendarOnly
+                          DateTime? date = await showDatePicker(
+                            context: context,
+                            firstDate: DateTime.now(),
+                            lastDate: DateTime.now().add(Duration(days: 365)),
+                            initialEntryMode: DatePickerEntryMode.calendarOnly,
                           );
+                          if (date != null) {
+                            selectedDate = date;
+                            setState(() {});
+                          }
                         },
                         child: Text(
-                          "Choose Date",
+                          selectedDate == null
+                              ? "Choose Date"
+                              : dateFormat.format(selectedDate!),
                           style: textTheme.titleMedium!.copyWith(
                             color: App_Them.primary,
                           ),
@@ -133,12 +160,19 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                       Spacer(),
                       InkWell(
                         onTap: () async {
-                          TimeOfDay?time = await showTimePicker(
+                          TimeOfDay? time = await showTimePicker(
                             context: context,
-                            initialTime: TimeOfDay.now(),);
+                            initialTime: TimeOfDay.now(),
+                          );
+                          if (time != null) {
+                            selectedTime = time;
+                            setState(() {});
+                          }
                         },
                         child: Text(
-                          "Choose Time",
+                          selectedDate == null
+                              ? "Choose Time"
+                              : selectedTime!.format(context),
                           style: textTheme.titleMedium!.copyWith(
                             color: App_Them.primary,
                           ),
@@ -147,7 +181,10 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     ],
                   ),
                   SizedBox(height: 24),
-                  DefaultElectedBottom(label: "Add Event", onPressed: () {}),
+                  DefaultElectedBottom(
+                    label: "Add Event",
+                    onPressed: createEvent,
+                  ),
                 ],
               ),
             ),
@@ -157,7 +194,39 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
     );
   }
 
-  void CreateEvent() {
-    if (formKey.currentState!.validate()) {}
+  void createEvent() {
+    if (formKey.currentState!.validate() &&
+        selectedDate != null &&
+        selectedTime != null) {
+      DateTime dateTime = DateTime(
+        selectedDate!.year,
+        selectedDate!.month,
+        selectedDate!.day,
+        selectedTime!.hour,
+        selectedTime!.minute,
+      );
+      EventModel event = EventModel(
+        category: selectedCategory,
+        title: titleController.text,
+        description: descriptionController.text,
+        dateTime: dateTime,
+      );
+      // أرسل الحدث إلى Firebase
+      FirebaseService.createEvent(event)
+          .then((_) {
+        ///then دي معناها لما الحدث ينتهي مفذ كذا شبه async و awite
+        // ScaffoldMessenger.of(context).showSnackBar(
+        //   SnackBar(content: Text('✅ Event added successfully')),
+        // );
+        Navigator.pop(context); // رجوع بعد الإضافةالايفينت
+      }
+        // )
+        // .catchError((error) {
+        //   ScaffoldMessenger.of(context).showSnackBar(
+        //     SnackBar(content: Text('❌ Failed to add event: $error')),
+        //   );
+        // }
+      );
+    }
   }
 }
