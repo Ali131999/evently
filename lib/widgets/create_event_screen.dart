@@ -11,7 +11,7 @@ import 'package:intl/intl.dart';
 import 'firebase_service.dart';
 
 class CreateEventScreen extends StatefulWidget {
-  static const String routName = "CreateEventScreen";
+  static const String routeName = "CreateEventScreen";
 
   @override
   State<CreateEventScreen> createState() => _CreateEventScreenState();

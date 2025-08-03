@@ -1,6 +1,8 @@
 import 'package:enently/auth/login_screen.dart';
+import 'package:enently/home_screen.dart';
 import 'package:enently/widgets/default_elected_bottom.dart';
 import 'package:enently/widgets/default_text_form_field.dart';
+import 'package:enently/widgets/firebase_service.dart';
 import 'package:flutter/material.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -12,7 +14,7 @@ class RegisterScreen extends StatefulWidget {
 
 class _RegisterScreenState extends State<RegisterScreen> {
   TextEditingController nameController = TextEditingController();
-  TextEditingController emailController = TextEditingController();
+  TextEditingController emileController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
 
   @override
@@ -37,7 +39,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             DefaultTextFormField(
               hintText: "email",
               prefixIconImageName: "email",
-              Controller: emailController,
+              Controller: emileController,
             ),
             SizedBox(height: 16),
             DefaultTextFormField(
@@ -69,5 +71,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-  void register() {}
+  void register() {
+    FirebaseService.register(
+      name: nameController.text,
+      emile: emileController.text,
+      password: passwordController.text,
+    ).then((user) {
+      Navigator.of(context).pushReplacementNamed(HomeScreen.routeName);
+    });
+  }
 }

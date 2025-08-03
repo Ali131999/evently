@@ -1,5 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:enently/models/event_model.dart';
+import 'package:enently/models/user_model.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class FirebaseService {
   static CollectionReference<EventModel> getEventCollection() =>
@@ -11,6 +13,15 @@ class FirebaseService {
             toFirestore: (event, _) => event.toJson(),
           );
 
+  static CollectionReference<UserModel> getUserCollection() => FirebaseFirestore
+      .instance
+      .collection("users")
+      .withConverter(
+        fromFirestore: (docSnapshot, _) =>
+            UserModel.fromJson(docSnapshot.data()!),
+        toFirestore: (user, _) => user.toJson(),
+      );
+
   static Future<void> createEvent(EventModel event) {
     CollectionReference<EventModel> eventsCollection = getEventCollection();
     DocumentReference<EventModel> doc = eventsCollection.doc();
@@ -19,4 +30,46 @@ class FirebaseService {
     ///انا هنا بقوله خلي الاي دي الجنيريت يتساوي بالايدي بتاعي بدل ما اكتبه بايدي
     return doc.set(event);
   }
+
+  static Future<List<EventModel>> gitEvents() async {
+    CollectionReference<EventModel> eventsCollection = getEventCollection();
+    QuerySnapshot<EventModel> querySnapshot = await eventsCollection
+        .orderBy("timestamp")
+        .get();
+    return querySnapshot.docs.map((docSnapshot) => docSnapshot.data()).toList();
+  }
+
+  static Future<UserModel> register({
+    required String name,
+    required String emile,
+    required String password,
+  }) async {
+    UserCredential credential = await FirebaseAuth.instance
+        .createUserWithEmailAndPassword(email: emile, password: password);
+    credential.user!.uid;
+    UserModel user = UserModel(
+      id: credential.user!.uid,
+      name: name,
+      emile: emile,
+    );
+    CollectionReference<UserModel> usersCollection = getUserCollection();
+    await usersCollection.doc(user.id).set(user);
+    return user;
+  }
+
+  static Future<UserModel> login({
+    required String name,
+    required String emile,
+    required String password,
+  }) async {
+    UserCredential credential = await FirebaseAuth.instance
+        .createUserWithEmailAndPassword(email: emile, password: password);
+    CollectionReference<UserModel> usersCollection = getUserCollection();
+    DocumentSnapshot<UserModel> docSnapshot = await usersCollection
+        .doc(credential.user!.uid)
+        .get();
+    return docSnapshot.data()!;
+  }
+
+  static Future<void> logout = FirebaseAuth.instance.signOut();
 }

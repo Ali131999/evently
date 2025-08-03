@@ -1,6 +1,7 @@
 import 'package:enently/app_them.dart';
 import 'package:enently/auth/login_screen.dart';
 import 'package:enently/auth/register_screen.dart';
+import 'package:enently/event_details.dart';
 import 'package:enently/home_screen.dart';
 import 'package:enently/widgets/create_event_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -20,12 +21,13 @@ class Evently extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: HomeScreen.routeName,
+      initialRoute: EventDetails.routeName,
       routes: {
         HomeScreen.routeName: (_) => HomeScreen(),
         LoginScreen.routeName: (_) => LoginScreen(),
         RegisterScreen.routeName: (_) => RegisterScreen(),
-        CreateEventScreen.routName: (_) => CreateEventScreen(),
+        CreateEventScreen.routeName: (_) => CreateEventScreen(),
+        EventDetails.routeName: (_) => EventDetails(),
       },
       theme: App_Them.lightThem,
       darkTheme: App_Them.darkThem,

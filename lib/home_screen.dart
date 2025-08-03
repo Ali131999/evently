@@ -56,7 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () =>
-            Navigator.of(context).pushNamed(CreateEventScreen.routName),
+            Navigator.of(context).pushNamed(CreateEventScreen.routeName),
         child: Icon(Icons.add, size: 36),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
