@@ -20,11 +20,17 @@ class EventModel {
     : this(
         id: json['id'],
         category: CategoryModel.categories.firstWhere(
+          //انا هنا بقوله دورلي علي اول كاتيجور بيماتش الاي دي بتاع الجيسون كاتيجوري
           (category) => category.id == json['categoryId'],
         ),
         title: json["title"],
         description: json["description"],
         dateTime: (json['timestamp'] as Timestamp).toDate(),
+        //timeStampدياللي اللغه اللي
+        // بتكريت فيها الديت في الجيسون بمعني اصح بيفهمها لانه مش بيفهم غير
+        // الداتا تايب البيبيلت ان زي الاسترينج والنتيجر والدبل والبولين
+        // لكن اي داتا تايب صناعيه مش بيفهما لازم تفهمهاله ففي
+        // الحاله دي هنا انت بتبعت تاريخ ووقت فاللي بيفهم ده هو التايم استامب
       );
 
   Map<String, dynamic> toJson() => {
@@ -32,6 +38,6 @@ class EventModel {
     "title": title,
     "description": description,
     "categoryId": category.id,
-    'timestamp': DateTime.timestamp(),
+    'timestamp': Timestamp.fromDate(dateTime),
   };
 }

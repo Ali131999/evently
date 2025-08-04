@@ -4,14 +4,17 @@ import 'package:enently/models/user_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class FirebaseService {
-  static CollectionReference<EventModel> getEventCollection() =>
-      FirebaseFirestore.instance
+  static CollectionReference<EventModel> getEventCollection() => //1
+  FirebaseFirestore.instance
           .collection("events")
-          .withConverter(
-            fromFirestore: (docSnapshot, _) =>
-                EventModel.fromJson(docSnapshot.data()!),
-            toFirestore: (event, _) => event.toJson(),
-          );
+      .withConverter(
+        //دورها توضح نوع الكوليكشن ده جيسون ولا داتا بلغه دارت <=
+        fromFirestore: (docSnapshot, _) =>
+            EventModel.fromJson(docSnapshot.data()!),
+        //انا هنا بشرحله ازاي يحول من جيسون لداتا
+        toFirestore: (event, _) => event
+            .toJson(), //ازاي يحول من الداتا لجيسون التحويل ده عشان اماتش بين فاير بيز واللغه بتاعتي
+      );
 
   static CollectionReference<UserModel> getUserCollection() => FirebaseFirestore
       .instance
@@ -23,6 +26,7 @@ class FirebaseService {
       );
 
   static Future<void> createEvent(EventModel event) {
+    //2
     CollectionReference<EventModel> eventsCollection = getEventCollection();
     DocumentReference<EventModel> doc = eventsCollection.doc();
     event.id = doc.id;
@@ -31,7 +35,7 @@ class FirebaseService {
     return doc.set(event);
   }
 
-  static Future<List<EventModel>> gitEvents() async {
+  static Future<List<EventModel>> getEvents() async {
     CollectionReference<EventModel> eventsCollection = getEventCollection();
     QuerySnapshot<EventModel> querySnapshot = await eventsCollection
         .orderBy("timestamp")

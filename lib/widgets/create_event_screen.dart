@@ -44,7 +44,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(16),
               child: Image.asset(
-                "assets/images/${selectedCategory.imageName}.png",
+                "${selectedCategory.imageName}",
                 width: double.infinity,
                 height: height * 0.23,
                 fit: BoxFit.fill,
@@ -68,10 +68,10 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                       label: Category.name,
                       icon: Category.icon,
                       isSelected:
-                      currentIndex ==
+                          currentIndex ==
                           CategoryModel.categories.indexOf(Category),
-                      selectedBackgroundColor: App_Them.white,
-                      selectedForGroundColor: App_Them.primary,
+                      selectedBackgroundColor: App_Them.primary,
+                      selectedForGroundColor: App_Them.white,
                       unSelectedForGroundColor: App_Them.primary,
                     ),
               )
@@ -214,17 +214,8 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
       FirebaseService.createEvent(event)
           .then((_) {
         ///then دي معناها لما الحدث ينتهي مفذ كذا شبه async و awite
-        // ScaffoldMessenger.of(context).showSnackBar(
-        //   SnackBar(content: Text('✅ Event added successfully')),
-        // );
         Navigator.pop(context); // رجوع بعد الإضافةالايفينت
       }
-        // )
-        // .catchError((error) {
-        //   ScaffoldMessenger.of(context).showSnackBar(
-        //     SnackBar(content: Text('❌ Failed to add event: $error')),
-        //   );
-        // }
       );
     }
   }
