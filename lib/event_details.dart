@@ -1,12 +1,18 @@
 import 'package:enently/app_them.dart';
 import 'package:enently/edit-event.dart';
+import 'package:enently/models/event_model.dart';
+import 'package:enently/widgets/create_event_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl/intl.dart';
 
 class EventDetails extends StatelessWidget {
-  const EventDetails({super.key});
+  EventModel event;
+
+  EventDetails({super.key, required this.event});
 
   static const String routeName = "eventDetails";
+  DateFormat dateFormat = DateFormat("d/m/yyyy");
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +47,7 @@ class EventDetails extends StatelessWidget {
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: Image.asset(
-                  "assets/images/Sport.png",
+                  event.category.imageName,
                   width: double.infinity,
                   height: height * 0.18,
                   fit: BoxFit.fill,
@@ -49,7 +55,7 @@ class EventDetails extends StatelessWidget {
               ),
               SizedBox(height: 16),
               Text(
-                "We Are Going To Play Football",
+                event.title,
                 style: textTheme.titleMedium!.copyWith(
                   color: App_Them.primary,
                   fontSize: 24,
@@ -80,13 +86,15 @@ class EventDetails extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "21 November 2024 ",
+                          "${event.dateTime.month}",
                           style: textTheme.titleMedium!.copyWith(
                             color: App_Them.primary,
                           ),
                         ),
-                        Text("12:12PM", style: textTheme.titleMedium),
-                      ],
+                        Text(
+                          "${event.dateTime.minute}",
+                          style: textTheme.titleMedium,
+                        )],
                     ),
                   ],
                 ),
@@ -123,9 +131,7 @@ class EventDetails extends StatelessWidget {
               SizedBox(height: 16),
               Text("Description", style: textTheme.titleMedium),
               SizedBox(height: 16),
-              Text(
-                "Lorem ipsum dolor sit amet consectetur. Vulputate eleifend suscipit eget neque senectus a. Nulla at non malesuada odio duis lectus amet nisi sit. Risus hac enim maecenas auctor et. At cras massa diam porta facilisi lacus purus. Iaculis eget quis ut amet. Sit ac malesuada nisi quis  feugiat.",
-                style: textTheme.titleMedium,
+              Text((event.descriptionstyle: textTheme.titleMedium,
               ),
             ],
           ),

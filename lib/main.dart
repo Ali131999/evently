@@ -4,6 +4,7 @@ import 'package:enently/auth/register_screen.dart';
 import 'package:enently/edit-event.dart';
 import 'package:enently/event_details.dart';
 import 'package:enently/home_screen.dart';
+import 'package:enently/models/event_model.dart';
 import 'package:enently/widgets/create_event_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -28,9 +29,19 @@ class Evently extends StatelessWidget {
         LoginScreen.routeName: (_) => LoginScreen(),
         RegisterScreen.routeName: (_) => RegisterScreen(),
         CreateEventScreen.routeName: (_) => CreateEventScreen(),
-        EventDetails.routeName: (_) => EventDetails(),
+        // EventDetails.routeName: (_) => EventDetails(),
         EditEvent.routeName: (_) => EditEvent(),
       },
+      onGenerateRoute: (settings) {
+        if (settings.name == EventDetails.routeName) {
+          final event = settings.arguments as EventModel;
+          return MaterialPageRoute(
+            builder: (_) => EventDetails(event: event),
+          );
+        }
+        return null;
+      },
+
       theme: App_Them.lightThem,
       darkTheme: App_Them.darkThem,
       themeMode: ThemeMode.light,
