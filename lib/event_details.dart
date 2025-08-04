@@ -1,4 +1,5 @@
 import 'package:enently/app_them.dart';
+import 'package:enently/edit-event.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -17,7 +18,9 @@ class EventDetails extends StatelessWidget {
         title: Text("Event Details"),
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.of(context).pushNamed(EditEvent.routeName);
+            },
             icon: SvgPicture.asset("assets/svg/edit-pen.svg"),
           ),
           IconButton(

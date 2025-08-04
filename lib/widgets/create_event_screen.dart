@@ -16,7 +16,6 @@ class CreateEventScreen extends StatefulWidget {
   @override
   State<CreateEventScreen> createState() => _CreateEventScreenState();
 }
-
 class _CreateEventScreenState extends State<CreateEventScreen> {
   int currentIndex = 0;
   CategoryModel selectedCategory = CategoryModel.categories.first;

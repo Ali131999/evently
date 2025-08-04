@@ -1,4 +1,5 @@
 import 'package:enently/app_them.dart';
+import 'package:enently/event_details.dart';
 import 'package:flutter/material.dart';
 
 class EventItem extends StatelessWidget {
@@ -78,7 +79,9 @@ class EventItem extends StatelessWidget {
                 ),
                 SizedBox(width: 8),
                 InkWell(
-                  onTap: () {},
+                  onTap: () {
+                    Navigator.of(context).pushNamed(EventDetails.routeName);
+                  },
                   child: Icon(
                     Icons.favorite,
                     size: 24,

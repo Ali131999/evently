@@ -21,6 +21,8 @@ class DefaultTextFormField extends StatelessWidget {
     return TextFormField(
       controller: Controller,
       onChanged: onChange,
+      minLines: 1,
+      maxLines: null,
       decoration: InputDecoration(
         hintText: hintText,
         prefixIcon: prefixIconImageName == null
