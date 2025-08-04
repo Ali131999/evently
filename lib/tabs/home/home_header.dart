@@ -67,33 +67,6 @@ class _HomeHeaderState extends State<HomeHeader> {
                     ),
                   ),
                 ],
-                // [
-
-                //   TabItem(
-                //     label: "Sport",
-                //     icon: Icons.motorcycle,
-                //     isSelected: false,
-                //     selectedBackgroundColor: App_Them.white,
-                //     selectedForGroundColor: App_Them.primary,
-                //     unSelectedForGroundColor: App_Them.white,
-                //   ),
-                //   TabItem(
-                //     label: "Birthday",
-                //     icon: Icons.cake,
-                //     isSelected: false,
-                //     selectedBackgroundColor: App_Them.white,
-                //     selectedForGroundColor: App_Them.primary,
-                //     unSelectedForGroundColor: App_Them.white,
-                //   ),
-                //   TabItem(
-                //     label: "Meeting",
-                //     icon: Icons.meeting_room_outlined,
-                //     isSelected: false,
-                //     selectedBackgroundColor: App_Them.white,
-                //     selectedForGroundColor: App_Them.primary,
-                //     unSelectedForGroundColor: App_Them.white,
-                //   ),
-                // ],
               ),
             ),
           ],

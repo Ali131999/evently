@@ -1,8 +1,13 @@
 import 'package:enently/app_them.dart';
 import 'package:enently/event_details.dart';
+import 'package:enently/models/event_model.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class EventItem extends StatelessWidget {
+  EventModel event;
+
+  EventItem({required this.event});
   @override
   Widget build(BuildContext context) {
     Size screenSize = MediaQuery.sizeOf(context);
@@ -13,7 +18,7 @@ class EventItem extends StatelessWidget {
         ClipRRect(
           borderRadius: BorderRadius.circular(16),
           child: Image.asset(
-            "assets/images/Sport.png",
+            "${event.category.imageName}",
             height: screenSize.height * 0.24,
             width: double.infinity,
             fit: BoxFit.fill,
@@ -29,14 +34,14 @@ class EventItem extends StatelessWidget {
           child: Column(
             children: [
               Text(
-                "21",
+                "${event.dateTime.day}",
                 style: textTheme.titleLarge!.copyWith(
                   color: App_Them.primary,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               Text(
-                "Nov",
+                DateFormat("MMM").format(event.dateTime),
                 style: textTheme.titleSmall!.copyWith(
                   color: App_Them.primary,
                   fontWeight: FontWeight.bold,
@@ -61,10 +66,7 @@ class EventItem extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    "Meeting for Updating The Development Method"
-                    " Meeting for Updating The Development Method"
-                    " Meeting for Updating The Development Method"
-                    " Meeting for Updating The Development Method",
+                    event.title,
                     style: textTheme.titleSmall!.copyWith(
                       color: App_Them.black,
                       fontWeight: FontWeight.bold,
