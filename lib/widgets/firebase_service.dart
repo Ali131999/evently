@@ -42,6 +42,12 @@ class FirebaseService {
     return doc.delete();
   }
 
+  static Future<void> editEvent(EventModel event) {
+    CollectionReference<EventModel> eventsCollection = getEventCollection();
+    DocumentReference<EventModel> doc = eventsCollection.doc(event.id);
+    return doc.set(event);
+  }
+
   static Future<List<EventModel>> getEvents() async {
     CollectionReference<EventModel> eventsCollection = getEventCollection();
     QuerySnapshot<EventModel> querySnapshot = await eventsCollection

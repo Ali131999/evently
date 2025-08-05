@@ -1,7 +1,6 @@
 import 'package:enently/app_them.dart';
 import 'package:enently/edit-event.dart';
 import 'package:enently/models/event_model.dart';
-import 'package:enently/widgets/create_event_screen.dart';
 import 'package:enently/widgets/firebase_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -32,7 +31,8 @@ class _EventDetailsState extends State<EventDetails> {
         actions: [
           IconButton(
             onPressed: () {
-              Navigator.of(context).pushNamed(EditEvent.routeName);
+              Navigator.of(context).pushNamed(
+                  EditEvent.routeName, arguments: widget.event);
             },
             icon: SvgPicture.asset("assets/svg/edit-pen.svg"),
           ),
@@ -141,7 +141,7 @@ class _EventDetailsState extends State<EventDetails> {
               ),
               SizedBox(height: 16),
               Text("Description", style: textTheme.titleMedium),
-              SizedBox(height: 16),,
+              SizedBox(height: 16),
               Text("${widget.event.description}", style: textTheme.titleMedium),
             ],
           ),

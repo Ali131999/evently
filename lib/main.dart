@@ -31,6 +31,7 @@ class Evently extends StatelessWidget {
         CreateEventScreen.routeName: (_) => CreateEventScreen(),
         // EventDetails.routeName: (_) => EventDetails(),
         EditEvent.routeName: (_) => EditEvent(),
+
       },
       onGenerateRoute: (settings) {
         if (settings.name == EventDetails.routeName) {
