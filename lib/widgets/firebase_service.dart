@@ -35,13 +35,19 @@ class FirebaseService {
     return doc.set(event);
   }
 
+  static Future<void> deleteEvent(EventModel event) {
+    /////
+    CollectionReference<EventModel> eventsCollection = getEventCollection();
+    DocumentReference<EventModel> doc = eventsCollection.doc(event.id);
+    return doc.delete();
+  }
+
   static Future<List<EventModel>> getEvents() async {
     CollectionReference<EventModel> eventsCollection = getEventCollection();
     QuerySnapshot<EventModel> querySnapshot = await eventsCollection
         .orderBy("timestamp")
+        ///لترتييب
         .get();
-
-    ///اترتيب
     return querySnapshot.docs.map((docSnapshot) => docSnapshot.data()).toList();
   }
 

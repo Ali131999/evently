@@ -2,16 +2,23 @@ import 'package:enently/app_them.dart';
 import 'package:enently/edit-event.dart';
 import 'package:enently/models/event_model.dart';
 import 'package:enently/widgets/create_event_screen.dart';
+import 'package:enently/widgets/firebase_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 
-class EventDetails extends StatelessWidget {
+class EventDetails extends StatefulWidget {
   EventModel event;
 
   EventDetails({super.key, required this.event});
 
   static const String routeName = "eventDetails";
+
+  @override
+  State<EventDetails> createState() => _EventDetailsState();
+}
+
+class _EventDetailsState extends State<EventDetails> {
   DateFormat dateFormat = DateFormat("d/m/yyyy");
 
   @override
@@ -30,7 +37,11 @@ class EventDetails extends StatelessWidget {
             icon: SvgPicture.asset("assets/svg/edit-pen.svg"),
           ),
           IconButton(
-            onPressed: () {},
+            onPressed: () async {
+              await FirebaseService.deleteEvent(widget.event);
+              Navigator.of(context).pop();
+              setState(() {});
+            },
             icon: SvgPicture.asset("assets/svg/delete.svg"),
           ),
         ],
@@ -47,7 +58,7 @@ class EventDetails extends StatelessWidget {
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: Image.asset(
-                  event.category.imageName,
+                  widget.event.category.imageName,
                   width: double.infinity,
                   height: height * 0.18,
                   fit: BoxFit.fill,
@@ -55,7 +66,7 @@ class EventDetails extends StatelessWidget {
               ),
               SizedBox(height: 16),
               Text(
-                event.title,
+                widget.event.title,
                 style: textTheme.titleMedium!.copyWith(
                   color: App_Them.primary,
                   fontSize: 24,
@@ -86,13 +97,13 @@ class EventDetails extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "${event.dateTime.month}",
+                          "${widget.event.dateTime.month}",
                           style: textTheme.titleMedium!.copyWith(
                             color: App_Them.primary,
                           ),
                         ),
                         Text(
-                          "${event.dateTime.minute}",
+                          "${widget.event.dateTime.minute}",
                           style: textTheme.titleMedium,
                         )],
                     ),
@@ -130,9 +141,8 @@ class EventDetails extends StatelessWidget {
               ),
               SizedBox(height: 16),
               Text("Description", style: textTheme.titleMedium),
-              SizedBox(height: 16),
-              Text((event.descriptionstyle: textTheme.titleMedium,
-              ),
+              SizedBox(height: 16),,
+              Text("${widget.event.description}", style: textTheme.titleMedium),
             ],
           ),
         ),
