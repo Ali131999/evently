@@ -1,4 +1,5 @@
 import 'package:enently/app_them.dart';
+import 'package:enently/home_screen.dart';
 import 'package:enently/models/category_model.dart';
 import 'package:enently/models/event_model.dart';
 import 'package:enently/tabs/home/tab_item.dart';
@@ -99,8 +100,6 @@ class _EditEventState extends State<EditEvent> {
             child: Container(
               margin: EdgeInsets.only(left: 16),
               child: TabBar(
-
-                ///لسه مخلصش
                 isScrollable: true,
                 tabAlignment: TabAlignment.start,
                 labelPadding: EdgeInsets.only(right: 8),
@@ -221,16 +220,20 @@ class _EditEventState extends State<EditEvent> {
                         onPressed: () {
                           if (selectedDate != null && selectedTime != null) {
                             event.dateTime = DateTime(
-                              selectedDate!.year,
-                              selectedDate!.month,
-                              selectedDate!.day,
-                              selectedTime!.hour,
-                              selectedTime!.minute,
+                              selectedDate.year,
+                              selectedDate.month,
+                              selectedDate.day,
+                              selectedTime.hour,
+                              selectedTime.minute,
                             );
                           }
-
+                          event.title = titleController.text;
+                          event.description = descriptionController.text;
+                          event.category = selectedCategory;
                           ///
                           FirebaseService.editEvent(event);
+                          Navigator.of(context).pushReplacementNamed(HomeScreen
+                              .routeName);
                         },
                       ),
                     ],

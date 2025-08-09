@@ -76,7 +76,6 @@ class FirebaseService {
   }
 
   static Future<UserModel> login({
-    required String name,
     required String emile,
     required String password,
   }) async {
